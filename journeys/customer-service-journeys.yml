@@ -1,0 +1,70 @@
+service: customer-service
+version: "1.0"
+
+business_journeys:
+  - id: create_customer_journey
+    name: Create Customer Journey
+    description: New customer registration → profile creation → email verification
+    priority: P0
+    steps:
+      - api: POST /v1/customers
+        description: Create new customer with email and profile details
+        required: true
+      - api: GET /v1/customers/{id}
+        description: Retrieve customer details to verify creation
+        required: true
+    e2e_tests: []
+    tags:
+      - customer-management
+      - registration
+      - critical
+
+  - id: update_customer_profile
+    name: Update Customer Profile
+    description: Customer updates profile information → system validates → saves changes
+    priority: P1
+    steps:
+      - api: GET /v1/customers/{id}
+        description: Retrieve current customer profile
+        required: true
+      - api: PUT /v1/customers/{id}
+        description: Update customer profile details
+        required: true
+    e2e_tests: []
+    tags:
+      - customer-management
+      - profile-update
+
+  - id: customer_search_and_filter
+    name: Customer Search and Filter Journey
+    description: Search customers by criteria → filter results → view details
+    priority: P1
+    steps:
+      - api: GET /v1/customers
+        description: Search and filter customers by various criteria
+        required: true
+      - api: GET /v1/customers/{id}
+        description: View detailed customer information
+        required: true
+    e2e_tests: []
+    tags:
+      - customer-management
+      - search
+      - reporting
+
+  - id: delete_customer_account
+    name: Delete Customer Account Journey
+    description: Admin deletes customer → system removes data → confirms deletion
+    priority: P2
+    steps:
+      - api: GET /v1/customers/{id}
+        description: Verify customer exists before deletion
+        required: true
+      - api: DELETE /v1/customers/{id}
+        description: Delete customer account and associated data
+        required: true
+    e2e_tests: []
+    tags:
+      - customer-management
+      - data-privacy
+      - admin-operations
